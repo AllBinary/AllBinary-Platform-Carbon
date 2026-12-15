@@ -1,0 +1,192 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>GameJ2MELibraryPOMCarbon</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>GameJ2MELibraryPOMCarbon</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        NoGyroSensorLibrary
+
+        -->
+        <!--<module>../../android/AndroidUtilJavaLibraryCarbonM</module>-->
+
+        <module>../../../allbinary_src/security/SimpleCryptLibraryCarbonM</module>
+        <!--
+        <module>../../../../working_thirdpartycarbon/security/BouncyCastleDESJavaLibraryCarbonM</module>
+        <module>../../../../working_thirdpartycarbon/communication/XmlRpc/XmlRpcJavaLibraryCarbonM</module>
+        -->
+        <module>../../../allbinary_src/TokenizerJavaLibraryCarbonM</module>
+        <module>../../../allbinary_src/security/BasicSecurityJavaLibraryCarbonM</module>
+        <!--<module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibraryCarbonM</module>-->
+        <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibraryCarbonM</module>
+        <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibraryCarbonM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryCarbonM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibraryCarbonM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryCarbonM</module>
+
+        <module>../../DebugJavaLibraryCarbonM</module>             
+        <module>../../ResourceLibraryCarbonM</module>
+        <module>../../ResourceJ2MEJavaLibraryCarbonM</module>
+        <!--<module>../../AndroidResourceLibraryCarbonM</module>-->
+        <!--<module>../../../allbinary_src/hardware/AndroidSystemJavaLibraryCarbonM</module>-->
+
+        <module>../../../game/behavior/ArtificialIntelligenceLibraryCarbonM</module>
+
+        <module>../../media/graphics/PlatformNullImageJavaLibraryCarbonM</module>
+        <module>../../media/graphics/ImageCacheBaseJ2MEJavaLibraryCarbonM</module>
+        <module>../../media/graphics/ImageCacheJ2MEJavaLibraryCarbonM</module>
+        <module>../../../graphics/opengl/OpenGLJ2MENoneJavaLibraryCarbonM</module>
+        <module>../../../graphics/opengl/OpenGLNoneJavaLibraryCarbonM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOtherJavaLibraryCarbonM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOther2JavaLibraryCarbonM</module>
+        <module>../../../graphics/opengl/OpenGLESBaseJ2MEJavaLibraryCarbonM</module>
+
+        <module>../../media/graphics/animation/AnimationLibraryCarbonM</module>
+        <module>../../media/graphics/animation/RotationAnimationJavaLibraryCarbonM</module>
+
+        <module>../../games/GameInputLibraryCarbonM</module>
+
+        <module>../../games/GameScoresBaseJavaLibraryCarbonM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryCarbonM</module>
+
+        <module>../../statistics/ApplicationStatisticsHTMLLibraryCarbonM</module>
+        <!--
+        <module>../../games/GameConfigurationHTMLJavaLibraryCarbonM</module>
+        -->
+        <module>../../games/GameConfigurationJ2MEJavaLibraryCarbonM</module>   
+        <module>../../games/GameConfigurationJavaLibraryCarbonM</module>
+
+        <module>../../games/GameIntermissionLibraryCarbonM</module>
+
+        <module>../../GroupLibraryCarbonM</module>
+
+        <module>../../input/NoSensorJavaLibraryCarbonM</module>
+
+        <module>../../input/AllBinarySensorJavaLibraryCarbonM</module>
+
+        <module>../../input/platform/me/GameInputMEJavaLibraryCarbonM</module>
+        <module>../../input/platform/me/GameInputMEKeyOnlyJavaLibraryCarbonM</module>
+        <module>../../input/platform/me/GameInputMEMotionJavaLibraryCarbonM</module>
+        <module>../../input/platform/pc/GameInputPCBaseJavaLibraryCarbonM</module>
+        <module>../../input/platform/pc/GameInputPCJavaLibraryCarbonM</module>
+        <module>../../input/platform/pc/GameInputPCKeyOnlyJavaLibraryCarbonM</module>
+        <module>../../input/platform/pc/GameInputPCMotionJavaLibraryCarbonM</module>
+        <module>../../input/platform/pc/GameInputSwtJavaLibraryCarbonM</module>
+
+        <module>../../input/AllBinaryGyroSensorJavaLibraryCarbonM</module>
+        <module>../../input/MotionGestureJavaLibraryCarbonM</module>
+        
+        <module>../../input/MotionGestureBaseJavaLibraryCarbonM</module>
+
+        <module>../../games/GameInputPersistanceLibraryCarbonM</module>
+        <module>../../games/GameInputNoPersistanceLibraryCarbonM</module>
+        
+        <module>../../lib/VectorThreeDimensionalLibraryCarbonM</module>
+        <module>../../input/AllBinaryAccelerometerSensorJavaLibraryCarbonM</module>
+        <module>../../input/NoGyroSensorJavaLibraryCarbonM</module>
+        <module>../../input/JSEGyroSensorJavaLibraryCarbonM</module>
+        <!--
+        <module>../../input/android/</module>
+        <module>../../input/platform/android/GameInputAndroidBaseJavaLibraryCarbonM</module>
+        -->
+
+        <module>../../media/sound/BasicPlayerJavaLibraryCarbonM</module>
+        <module>../../media/sound/BasicPlayerMIDP2JavaLibraryCarbonM</module>
+        <module>../../media/sound/NoPlayerJavaLibraryCarbonM</module>
+        <module>../../media/sound/SoundJ2MELibraryCarbonM</module>
+
+        <module>../../media/motion/AllBinaryVibrationJavaLibraryCarbonM</module>
+        <module>../../media/motion/NoVibrateJavaLibraryCarbonM</module>
+        <!--<module>../../media/motion/VibrateAndroidJavaLibraryCarbonM</module>-->
+
+        <module>../../media/graphics/NullCustomUIJavaLibraryCarbonM</module>
+        <module>../../media/graphics/NullCustomUIBaseJavaLibraryCarbonM</module>
+
+        <module>../../media/graphics/FormValidationJavaLibraryCarbonM</module>
+        
+        <module>../../media/graphics/FormJavaLibraryCarbonM</module>
+        <module>../../media/graphics/FormBaseJavaLibraryCarbonM</module>
+        <!--
+        <module>../../media/graphics/FormJMEJavaLibraryCarbonM</module>
+        -->
+        <module>../../../j2me/media/graphics/FormJMEJavaLibraryCarbonM</module>
+
+        <module>../../media/graphics/animation/AnimationResourceJavaLibraryCarbonM</module>
+        <module>../../media/graphics/animation/TransitionAnimationJavaLibraryCarbonM</module>
+        <module>../../media/graphics/animation/NoTransitionAnimationJavaLibraryCarbonM</module>
+        <!--
+        AndroidTransitionAnimationJavaLibraryM
+        -->
+        <module>../../media/graphics/animation/GameAnimationJavaLibraryCarbonM</module>
+        <module>../../games/GameResourceJavaLibraryCarbonM</module>
+        <module>../../games/GameSoundsJavaLibraryCarbonM</module>
+
+        <module>../../input/TouchInputLibraryCarbonP</module>
+
+        <module>../../media/MediaDataCarbonM</module>
+        <module>../../media/sound/NotDeviceSpecificNoMediaMIDP1LibraryCarbonM</module>
+
+        <module>../../../allbinary_src/content/ContentNoneJavaLibraryCarbonM</module>
+        <!--<module>../../../allbinary_src/content/ContentAndroidJavaLibraryCarbonM</module>-->
+
+        <module>../../games/GameConfigurationFormJavaLibraryCarbonM</module>
+
+        <module>../../FullScreenNoneJavaLibraryCarbonM</module>
+        <!--
+        <module>../../FullScreenJavaLibraryCarbonM</module>
+        -->
+
+        <module>../../../physics/VelocityLibraryCarbonM</module>
+
+        <module>../../games/weapon/SoundsBasicWeaponsJavaLibraryCarbonM</module>
+
+        <module>../../lib/TrigJ2MELibraryCarbonM</module>
+
+        <module>../../media/graphics/geography/map/LayerPlacementLibraryCarbonM</module>
+        <module>../../media/graphics/layer/AllBinaryLayerJavaLibraryCarbonM</module>
+
+        <module>../../ScreenCaptureNoneJavaLibraryCarbonM</module>
+        
+        <module>../licensing/GameLicensingNullJavaLibraryCarbonM</module>
+        
+        <module>../../business/advertisement/AllBinaryAdvertisementClientJavaLibraryCarbonM</module>
+        <module>../../business/advertisement/AdvertisementClientNoneJavaLibraryCarbonM</module>
+
+        <module>../GameNotificationJavaLibraryCarbonM</module>
+
+        <module>../../../graphics/opengl/NoSWTJavaLibraryCarbonM</module>
+        <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibraryCarbonM</module>
+        <module>../SWTJavaLibraryCarbonM</module>
+        <module>../GameJ2MELibraryCarbonM</module>
+        
+        <!--
+        <module>../GameJ2MEOptionalLibraryPOCarbonM</module>
+        -->
+    
+    </modules>
+
+</project>
+

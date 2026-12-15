@@ -1,0 +1,147 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPCarbon</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPCarbon</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryCarbonP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryCarbonM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryCarbonM</module>        
+
+        <module>../data/DataTableInterfacesCarbonM</module>
+        
+        <module>../QueueJavaLibraryCarbonM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryCarbonM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryCarbonM</module>
+
+        <module>../JavaUtilLibraryCarbonM</module>
+        <module>../NullInitInfoJavaLibraryCarbonM</module>        
+        <module>../InitInfoJavaLibraryCarbonM</module>
+        <module>../PreLoaderHttpJavaLibraryCarbonM</module>
+        
+        <module>../TagsBaseJavaLibraryCarbonM</module>
+        <module>../CustomLoaderJavaLibraryCarbonM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryCarbonM</module>
+        <module>../logic/data/file/FileJavaLibraryCarbonM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryCarbonM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryCarbonM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryCarbonM</module>
+
+        <module>../VisualStyleJavaLibraryCarbonM</module>
+
+        <module>../ConfigurationJavaLibraryCarbonM</module>
+
+        <module>../VisualTransformBaseJavaLibraryCarbonM</module>
+
+        <module>../CategoryBaseJavaLibraryCarbonM</module>
+        <module>../CategoryJavaLibraryCarbonM</module>
+
+        <module>../UserJavaLibraryCarbonM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryCarbonM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryCarbonM</module>
+        <module>../PaymentGatewayJavaLibraryCarbonM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryCarbonM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryCarbonM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryCarbonM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryCarbonM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryCarbonM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryCarbonM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryCarbonM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryCarbonM</module>
+        <module>../data/EntityVisualTransformJavaLibraryCarbonM</module>
+        <module>../data/EntityUserJavaLibraryCarbonM</module>
+        <module>../data/EntityWorkflowJavaLibraryCarbonM</module>
+
+        <module>../SMTPConfigurationJavaLibraryCarbonM</module>
+        <module>../SMTPBaseJavaLibraryCarbonM</module>
+
+        <module>../VisualTransformJavaLibraryCarbonM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryCarbonM</module>
+        <module>../GatewayJavaLibraryCarbonM</module>
+        
+        <module>../WorkflowBaseJavaLibraryCarbonM</module>
+        <module>../WorkflowJavaLibraryCarbonM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryCarbonM</module>
+        <module>../BlisketPreVOJavaLibraryCarbonM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryCarbonM</module>
+
+        <module>../UserCommerceJavaLibraryCarbonM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryCarbonM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryCarbonM</module>
+        <module>../BlisketBaseJavaLibraryCarbonM</module>
+
+        <module>../logging/LoggingGAEAllCarbonM</module>
+        <module>../BlisketJavaLibraryCarbonM</module>
+        
+    </modules>
+
+</project>
+

@@ -1,0 +1,76 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>GameJ2MEOptionalLibraryPOMCarbon</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>GameJ2MEOptionalLibraryPOMCarbon</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+        
+        <!--<module>../../ProgressLazyJ2MEJavaLibraryCarbonM</module>-->
+        <!--
+                <module>../../games/GameScoresBaseHTMLLibraryCarbonM</module>
+                <module>../../games/GameScoresJ2MEJavaLibraryCarbonM</module>
+                <module>../../../allbinary_src/licensing/RemoteXmlRpcJavaLibraryCarbonM</module>
+                <module>../../games/GameScoresLocalLibraryCarbonM</module>
+                <module>../../games/GameScoresRemoteAndLocalLibraryCarbonM</module>
+        -->
+<!-- in GameJ2MELibraryPOM <module>../../media/graphics/ImageCacheJ2MEJavaLibraryCarbonM</module>-->
+        <!--<module>../../media/graphics/ImageCacheLazyJ2MEJavaLibraryCarbonM</module>-->
+        <!--        <module>../../media/graphics/ImageCacheOpenGLESJavaLibraryCarbonM</module>-->
+        <module>../../media/graphics/LazyGameResourceNoneJavaLibraryCarbonM</module>
+
+<!-- in GameJ2MELibraryPOM <module>../../../graphics/opengl/OpenGLNoneJavaLibraryCarbonM</module>-->
+
+        <!--
+                <module>../../../graphics/opengl/OpenGLESJavaLibraryCarbonM</module>
+        -->
+
+<!-- in GameJ2MELibraryPOM <module>../../input/JSEGyroSensorJavaLibraryCarbonM</module>-->
+        <!--        
+                <module>../../ProgressJ2MEJavaLibraryCarbonM</module>
+        -->
+        <!--        
+                //At some point the GameInput libraries were here
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../workcarbon/j2me/media/graphics/FormJMEJavaLibraryCarbonM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../workcarbon/j2me/media/graphics/FormJSEJavaLibraryCarbonM</module>
+        -->
+
+        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryCarbonM</module>-->
+<!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryCarbonM</module>-->
+        <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryCarbonM</module>-->
+
+        <!--
+                <module>../../../../workcarbon/j2me/ScreenCaptureAndroidJavaLibraryCarbonM</module>
+        -->
+    </modules>
+
+</project>
+

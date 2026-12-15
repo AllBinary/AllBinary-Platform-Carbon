@@ -1,0 +1,45 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>LicensingJavaLibraryPOMCarbon</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+  <name>LicensingJavaLibraryPOMCarbon</name>
+  <url>http://maven.apache.org</url>
+
+
+
+    <modules>
+
+        <!--<module>../../platform/android/AndroidResourcesTempJavaLibraryCarbonM</module>-->
+        <!--<module>../../../../allbinary_src/licensing/ClientInformationMobileLicensingRegistrationJavaLibraryCarbonM</module>-->
+
+        <!--
+        <module>../../../../../workingcarbon/allbinary_src/licensing/LicenseRegistrationJavaLibraryCarbonM</module>
+
+        <module>../LicensedGameDemoJavaLibraryCarbonM</module>
+        
+        <module>../../../../../workingcarbon/j2me/games/licensing/GameLicensingOnlyDemoJavaLibraryCarbonM</module>
+        <module>../../../../../workingcarbon/j2me/games/licensing/GameLicensingOnlyNormalJavaLibraryCarbonM</module>
+        -->
+        
+        <!--
+        <module>../StoreGameDemoJavaLibraryCarbonM</module>
+        -->
+        
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+

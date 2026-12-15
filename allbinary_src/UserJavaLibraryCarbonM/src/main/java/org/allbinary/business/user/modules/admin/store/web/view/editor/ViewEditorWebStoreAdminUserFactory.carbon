@@ -1,0 +1,69 @@
+// Generated Code Do Not Modify
+
+//@class JcViewEditorWebStoreAdminUserFactory class
+//@sel Z_jinit__JcViewEditorWebStoreAdminUserFactory_0
+//@sel Z_jm__getInstance_0
+//@sel Z_jm__getInstance_1
+fn jsd_JcViewEditorWebStoreAdminUserFactory() {
+    Cpp.jr_sinit(K_JcViewEditorWebStoreAdminUserFactory, 0);
+}
+fn jdesc_JcViewEditorWebStoreAdminUserFactory() -> Cpp.JV {
+    var d: Cpp.JV = Cpp.jr_desc_get(K_JcViewEditorWebStoreAdminUserFactory);
+    if (Cpp.jr_isdesc(d)) { return d; }
+    d = Cpp.jr_desc_new(K_JcViewEditorWebStoreAdminUserFactory, "JcViewEditorWebStoreAdminUserFactory", "org.allbinary.business.user.modules.admin.store.web.view.editor", "class", true);
+    Cpp.jr_set_super(d, jdesc_JObject());
+    Cpp.jr_add_interface_name(d, "JcUserFactoryInterface");
+    Cpp.jr_add_sel(d, Z_jinit__JcViewEditorWebStoreAdminUserFactory_0);
+    Cpp.jr_add_sel(d, Z_jm__getInstance_0);
+    Cpp.jr_add_sel(d, Z_jm__getInstance_1);
+    Cpp.jr_link(d);
+    return d;
+}
+fn jss_JcViewEditorWebStoreAdminUserFactory() {
+    s_JcViewEditorWebStoreAdminUserFactory_m_jclinit_0();
+}
+fn jnewi_JcViewEditorWebStoreAdminUserFactory() -> Cpp.JV {
+    return s_JcViewEditorWebStoreAdminUserFactory_m_jnew_0();
+}
+fn jdisp_JcViewEditorWebStoreAdminUserFactory(s: i32, jthis: Cpp.JV, a: Cpp.JV) -> Cpp.JV {
+    if (s == Z_jinit__JcViewEditorWebStoreAdminUserFactory_0) { return i_JcViewEditorWebStoreAdminUserFactory_m_jinit__JcViewEditorWebStoreAdminUserFactory_0(jthis); }
+    if (s == Z_jm__getInstance_0) { return i_JcViewEditorWebStoreAdminUserFactory_m_jm__getInstance_0(jthis); }
+    if (s == Z_jm__getInstance_1) { return i_JcViewEditorWebStoreAdminUserFactory_m_jm__getInstance_1(jthis, Cpp.jr_ai(a, 0)); }
+    return jr_no_method(jthis, s);
+}
+fn s_JcViewEditorWebStoreAdminUserFactory_m_jclinit_0() -> Cpp.JV {
+    if (Cpp.jr_ci_enter(K_JcViewEditorWebStoreAdminUserFactory)) {
+    }
+    return Cpp.jn();
+}
+fn s_JcViewEditorWebStoreAdminUserFactory_m_jnew_0() -> Cpp.JV {
+    var jt1: Cpp.JV;
+    s_JcViewEditorWebStoreAdminUserFactory_m_jclinit_0();
+    if (Cpp.jxp) { return Cpp.jn(); }
+    s_JcViewEditorWebStoreAdminUserFactory_m_jclinit_0();
+    if (Cpp.jxp) { return Cpp.jn(); }
+    jt1 = Cpp.jr_alloc(jdesc_JcViewEditorWebStoreAdminUserFactory(), false);
+    i_JcViewEditorWebStoreAdminUserFactory_m_jinit__JcViewEditorWebStoreAdminUserFactory_0(jt1);
+    if (Cpp.jxp) { return Cpp.jn(); }
+    return jt1;
+}
+fn i_JcViewEditorWebStoreAdminUserFactory_m_jinit__JcViewEditorWebStoreAdminUserFactory_0(jthis: Cpp.JV) -> Cpp.JV {
+    var jt1: Cpp.JV;
+    jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if (Cpp.jxp) { return Cpp.jn(); }
+    return Cpp.jn();
+}
+fn i_JcViewEditorWebStoreAdminUserFactory_m_jm__getInstance_0(jthis: Cpp.JV) -> Cpp.JV {
+    var jt1: Cpp.JV;
+    jt1 = s_JcViewEditorWebStoreAdminUser_m_jnew_0();
+    if (Cpp.jxp) { return Cpp.jn(); }
+    return jt1;
+}
+fn i_JcViewEditorWebStoreAdminUserFactory_m_jm__getInstance_1(jthis: Cpp.JV, a1: Cpp.JV) -> Cpp.JV {
+    var v_l__hashMap: Cpp.JV = a1;
+    var jt1: Cpp.JV;
+    jt1 = s_JcViewEditorWebStoreAdminUser_m_jnew_1(v_l__hashMap);
+    if (Cpp.jxp) { return Cpp.jn(); }
+    return jt1;
+}
+

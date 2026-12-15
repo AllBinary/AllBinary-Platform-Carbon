@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMCarbon</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMCarbon</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibraryCarbonM</module>
+        <module>../TempBaseJavaLibraryCarbonM</module>
+        
+        <module>../../allbinary_src/LogCarbonM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcCarbonM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibraryCarbonM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibraryCarbonM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibraryCarbonM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibraryCarbonM</module>
+
+        <module>../ExceptionHTMLJavaLibraryCarbonM</module>
+        <module>../J2MEExceptionLibraryCarbonM</module>
+        <module>../../allbinary_src/J2SEExceptionLibraryCarbonM</module>
+        <module>../J2MEUtilJavaLibraryCarbonM</module>
+        <module>../J2MEColorJavaLibraryCarbonM</module>
+        <module>../EventJ2MELibraryCarbonM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibraryCarbonM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibraryCarbonM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibraryCarbonM</module>
+        <!--<module>../../allbinary_src/LogAndroidJavaLibraryCarbonM</module>-->
+        <module>../logging/LoggingNoneCarbonM</module>
+        <module>../logging/LoggingJ2MEAllCarbonM</module>
+        <module>../logging/LoggingJ2MEExceptionCarbonM</module>
+        <!--<module>../logging/LoggingAndroidAllCarbonM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionCarbonM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibraryCarbonM</module>
+        
+        <module>../lib/BaseMathLibraryCarbonM</module>
+        <module>../lib/BasicMathLibraryCarbonM</module>
+        
+        <module>../../allbinary_src/ThreadLibraryCarbonM</module>
+        <!--<module>../../allbinary_src/ThreadHTMLLibraryCarbonM</module>-->
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryCarbonM</module>
+        <module>../../allbinary_src/ThreadJ2MELibraryCarbonM</module>
+        <module>../time/TimeJavaLibraryCarbonM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibraryCarbonM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibraryCarbonM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibraryCarbonM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibraryCarbonM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibraryCarbonM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPOCarbonM</module>
+
+        <module>../lib/TrigBaseLibraryCarbonM</module>
+
+    </modules>
+
+</project>
+

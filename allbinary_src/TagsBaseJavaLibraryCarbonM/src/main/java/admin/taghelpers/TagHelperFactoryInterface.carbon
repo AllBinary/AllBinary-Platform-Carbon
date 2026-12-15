@@ -1,0 +1,37 @@
+// Generated Code Do Not Modify
+
+//@class JcTagHelperFactoryInterface interface
+//@sel Z_jm__getInstance_2
+fn jsd_JcTagHelperFactoryInterface() {
+    Cpp.jr_sinit(K_JcTagHelperFactoryInterface, 0);
+}
+fn jdesc_JcTagHelperFactoryInterface() -> Cpp.JV {
+    var d: Cpp.JV = Cpp.jr_desc_get(K_JcTagHelperFactoryInterface);
+    if (Cpp.jr_isdesc(d)) { return d; }
+    d = Cpp.jr_desc_new(K_JcTagHelperFactoryInterface, "JcTagHelperFactoryInterface", "admin.taghelpers", "interface", false);
+    Cpp.jr_set_super(d, jdesc_JObject());
+    Cpp.jr_add_sel(d, Z_jm__getInstance_2);
+    Cpp.jr_link(d);
+    return d;
+}
+fn jss_JcTagHelperFactoryInterface() {
+    s_JcTagHelperFactoryInterface_m_jclinit_0();
+}
+fn jdisp_JcTagHelperFactoryInterface(s: i32, jthis: Cpp.JV, a: Cpp.JV) -> Cpp.JV {
+    if (s == Z_jm__getInstance_2) { return i_JcTagHelperFactoryInterface_m_jm__getInstance_2(jthis, Cpp.jr_ai(a, 0), Cpp.jr_ai(a, 1)); }
+    return jr_no_method(jthis, s);
+}
+fn s_JcTagHelperFactoryInterface_m_jclinit_0() -> Cpp.JV {
+    if (Cpp.jr_ci_enter(K_JcTagHelperFactoryInterface)) {
+    }
+    return Cpp.jn();
+}
+fn i_JcTagHelperFactoryInterface_m_jm__getInstance_2(jthis: Cpp.JV, a1: Cpp.JV, a2: Cpp.JV) -> Cpp.JV {
+    var v_l__hashMap: Cpp.JV = a1;
+    var v_l__pageContext: Cpp.JV = a2;
+    var jt1: Cpp.JV;
+    jt1 = Cpp.jr_abstract_method("JcTagHelperFactoryInterface.getInstance");
+    if (Cpp.jxp) { return Cpp.jn(); }
+    return jt1;
+}
+

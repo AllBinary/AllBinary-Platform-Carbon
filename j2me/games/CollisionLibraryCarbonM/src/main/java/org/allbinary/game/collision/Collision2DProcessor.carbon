@@ -1,0 +1,108 @@
+// Generated Code Do Not Modify
+
+//@class JcCollision2DProcessor class
+//@sel Z_jinit__JcCollision2DProcessor_0
+//@sel Z_jm__isCollision_2
+fn jsd_JcCollision2DProcessor() {
+    Cpp.jr_sinit(K_JcCollision2DProcessor, 0);
+}
+fn jdesc_JcCollision2DProcessor() -> Cpp.JV {
+    var d: Cpp.JV = Cpp.jr_desc_get(K_JcCollision2DProcessor);
+    if (Cpp.jr_isdesc(d)) { return d; }
+    d = Cpp.jr_desc_new(K_JcCollision2DProcessor, "JcCollision2DProcessor", "org.allbinary.game.collision", "class", true);
+    Cpp.jr_set_super(d, jdesc_JcCollisionProcessor());
+    Cpp.jr_add_sel(d, Z_jinit__JcCollision2DProcessor_0);
+    Cpp.jr_add_sel(d, Z_jm__isCollision_2);
+    Cpp.jr_link(d);
+    return d;
+}
+fn jss_JcCollision2DProcessor() {
+    s_JcCollision2DProcessor_m_jclinit_0();
+}
+fn jnewi_JcCollision2DProcessor() -> Cpp.JV {
+    return s_JcCollision2DProcessor_m_jnew_0();
+}
+fn jdisp_JcCollision2DProcessor(s: i32, jthis: Cpp.JV, a: Cpp.JV) -> Cpp.JV {
+    if (s == Z_jinit__JcCollision2DProcessor_0) { return i_JcCollision2DProcessor_m_jinit__JcCollision2DProcessor_0(jthis); }
+    if (s == Z_jm__isCollision_2) { return i_JcCollision2DProcessor_m_jm__isCollision_2(jthis, Cpp.jr_ai(a, 0), Cpp.jr_ai(a, 1)); }
+    return jr_no_method(jthis, s);
+}
+fn s_JcCollision2DProcessor_m_jclinit_0() -> Cpp.JV {
+    var jt1: Cpp.JV;
+    if (Cpp.jr_ci_enter(K_JcCollision2DProcessor)) {
+        jt1 = s_JcCollisionProcessor_m_jclinit_0();
+        if (Cpp.jxp) { return Cpp.jn(); }
+    }
+    return Cpp.jn();
+}
+fn s_JcCollision2DProcessor_m_jnew_0() -> Cpp.JV {
+    var jt1: Cpp.JV;
+    s_JcCollision2DProcessor_m_jclinit_0();
+    if (Cpp.jxp) { return Cpp.jn(); }
+    s_JcCollision2DProcessor_m_jclinit_0();
+    if (Cpp.jxp) { return Cpp.jn(); }
+    jt1 = Cpp.jr_alloc(jdesc_JcCollision2DProcessor(), false);
+    i_JcCollision2DProcessor_m_jinit__JcCollision2DProcessor_0(jt1);
+    if (Cpp.jxp) { return Cpp.jn(); }
+    return jt1;
+}
+fn i_JcCollision2DProcessor_m_jinit__JcCollision2DProcessor_0(jthis: Cpp.JV) -> Cpp.JV {
+    var jt1: Cpp.JV;
+    jt1 = i_JcCollisionProcessor_m_jinit__JcCollisionProcessor_0(jthis);
+    if (Cpp.jxp) { return Cpp.jn(); }
+    return Cpp.jn();
+}
+fn i_JcCollision2DProcessor_m_jm__isCollision_2(jthis: Cpp.JV, a1: Cpp.JV, a2: Cpp.JV) -> Cpp.JV {
+    var v_l__myLayer: Cpp.JV = a1;
+    var v_l__myLayer2: Cpp.JV = a2;
+    var jt1: Cpp.JV; var jt2: Cpp.JV; var jt3: Cpp.JV; var jt4: Cpp.JV; var jt5: Cpp.JV; var jt6: Cpp.JV; var jt7: Cpp.JV; var jt8: Cpp.JV;
+    var jb1: bool = false; var jb2: bool = false; var jb3: bool = false; var jb4: bool = false; var jb5: bool = false; var jb6: bool = false; var jb7: bool = false;
+    if (((not Cpp.jr_jeq(v_l__myLayer, Cpp.jn()) and (not (Cpp.jr_inst(v_l__myLayer, "JcAllBinaryLayer")))) or (not Cpp.jr_jeq(v_l__myLayer2, Cpp.jn()) and (not (Cpp.jr_inst(v_l__myLayer2, "JcAllBinaryLayer")))))) {
+        jt1 = jr_supsend(jthis, jdesc_JcCollisionProcessor(), Z_jm__isCollision_2, Cpp.jr_a2(v_l__myLayer, v_l__myLayer2));
+        if (Cpp.jxp) { return Cpp.jn(); }
+        return jt1;
+    }
+    jt1 = jr_send(v_l__myLayer2, Z_jm__getXP_0, Cpp.jr_a0());
+    if (Cpp.jxp) { return Cpp.jn(); }
+    jt2 = jr_send(v_l__myLayer, Z_jm__getX2_0, Cpp.jr_a0());
+    if (Cpp.jxp) { return Cpp.jn(); }
+    jb1 = Cpp.jr_ge(jt1, jt2);
+    if (Cpp.jxp) { return Cpp.jn(); }
+    jb3 = jb1;
+    if (not jb3) {
+        jt3 = jr_send(v_l__myLayer2, Z_jm__getYP_0, Cpp.jr_a0());
+        if (Cpp.jxp) { return Cpp.jn(); }
+        jt4 = jr_send(v_l__myLayer, Z_jm__getY2_0, Cpp.jr_a0());
+        if (Cpp.jxp) { return Cpp.jn(); }
+        jb2 = Cpp.jr_ge(jt3, jt4);
+        if (Cpp.jxp) { return Cpp.jn(); }
+        jb3 = jb2;
+    }
+    jb5 = jb3;
+    if (not jb5) {
+        jt5 = jr_send(v_l__myLayer2, Z_jm__getX2_0, Cpp.jr_a0());
+        if (Cpp.jxp) { return Cpp.jn(); }
+        jt6 = jr_send(v_l__myLayer, Z_jm__getXP_0, Cpp.jr_a0());
+        if (Cpp.jxp) { return Cpp.jn(); }
+        jb4 = Cpp.jr_le(jt5, jt6);
+        if (Cpp.jxp) { return Cpp.jn(); }
+        jb5 = jb4;
+    }
+    jb7 = jb5;
+    if (not jb7) {
+        jt7 = jr_send(v_l__myLayer2, Z_jm__getY2_0, Cpp.jr_a0());
+        if (Cpp.jxp) { return Cpp.jn(); }
+        jt8 = jr_send(v_l__myLayer, Z_jm__getYP_0, Cpp.jr_a0());
+        if (Cpp.jxp) { return Cpp.jn(); }
+        jb6 = Cpp.jr_le(jt7, jt8);
+        if (Cpp.jxp) { return Cpp.jn(); }
+        jb7 = jb6;
+    }
+    if (jb7) {
+        return Cpp.jB(false);
+    } else {
+        return Cpp.jB(true);
+    }
+    return Cpp.jn();
+}
+
