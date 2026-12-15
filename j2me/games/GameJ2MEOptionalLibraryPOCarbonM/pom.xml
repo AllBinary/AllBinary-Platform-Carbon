@@ -63,7 +63,7 @@
         <module>../../../../workcarbon/j2me/media/graphics/FormJSEJavaLibraryCarbonM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryCarbonM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryCarbonM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryCarbonM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryCarbonM</module>-->
 

@@ -213,7 +213,7 @@ fn i_JcSVGAsJSONSimpleLoader_m_jm__load_1(jthis: Cpp.JV, a1: Cpp.JV) -> Cpp.JV {
         return jt1;
     }
     while (true) {
-        jt1 = s_JcJSONObject_m_jnew_1(v_l__svgAsJson);
+        jt1 = s_JcJsonMeJSONObject_m_jnew_1(v_l__svgAsJson);
         if (Cpp.jxp) { break; }
         v_l__root = jt1;
         jt1 = Cpp.jr_getf(jthis, Q_f__KEY__SVG);
@@ -315,7 +315,7 @@ fn i_JcSVGAsJSONSimpleLoader_m_jm__load_1(jthis: Cpp.JV, a1: Cpp.JV) -> Cpp.JV {
     }
     if (Cpp.jxp) {
         jex1 = jr_caught();
-        if (Cpp.jr_catch_match(jex1, "JcJSONException")) {
+        if (Cpp.jr_catch_match(jex1, "JcJsonMeJSONException")) {
             Cpp.jr_clear();
             v_l__e = jex1;
             jt1 = Cpp.jr_getf(jthis, Q_f__ERROR__PARSE__SVG__JSON);
@@ -338,7 +338,7 @@ fn i_JcSVGAsJSONSimpleLoader_m_jm__addShapes_3(jthis: Cpp.JV, a1: Cpp.JV, a2: Cp
     var v_l__index: Cpp.JV = Cpp.jn();
     var jt1: Cpp.JV; var jt2: Cpp.JV;
     var jb1: bool = false;
-    if (Cpp.jr_inst(v_l__value, "JcJSONArray")) {
+    if (Cpp.jr_inst(v_l__value, "JcJsonMeJSONArray")) {
         v_l__array = v_l__value;
         jt1 = jr_send(v_l__array, Z_jm__length_0, Cpp.jr_a0());
         if (Cpp.jxp) { return Cpp.jn(); }
@@ -698,7 +698,7 @@ fn i_JcSVGAsJSONSimpleLoader_m_jm__asObject_2(jthis: Cpp.JV, a1: Cpp.JV, a2: Cpp
     var v_l__value: Cpp.JV = a1;
     var v_l__name: Cpp.JV = a2;
     var jt1: Cpp.JV; var jt2: Cpp.JV; var jt3: Cpp.JV; var jt4: Cpp.JV; var jt5: Cpp.JV;
-    if (Cpp.jr_inst(v_l__value, "JcJSONObject")) {
+    if (Cpp.jr_inst(v_l__value, "JcJsonMeJSONObject")) {
         return v_l__value;
     }
     jt1 = Cpp.jr_getf(jthis, Q_f__ERROR__EXPECTED__OBJECT__PREFIX);

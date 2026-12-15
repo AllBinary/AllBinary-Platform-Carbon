@@ -311,14 +311,12 @@ fn i_JcPCClipWavPlayer_m_jm__getVolume_0(jthis: Cpp.JV) -> Cpp.JV {
     var jt1: Cpp.JV; var jt2: Cpp.JV; var jt3: Cpp.JV; var jt4: Cpp.JV;
     jt1 = Cpp.jr_getf(jthis, Q_f__clip);
     if (Cpp.jxp) { return Cpp.jn(); }
-    jss_JcFloatControl();
+    jss_JcFloatControl__Type();
     if (Cpp.jxp) { return Cpp.jn(); }
-    jt2 = Cpp.jr_sget(K_JcFloatControl, X_JcFloatControl_f_Type);
-    jt3 = Cpp.jr_getf(jt2, Q_f__MASTER__GAIN);
+    jt2 = Cpp.jr_sget(K_JcFloatControl__Type, X_JcFloatControl__Type_f_MASTER__GAIN);
+    jt3 = jr_send(jt1, Z_jm__getControl_1, Cpp.jr_a1(jt2));
     if (Cpp.jxp) { return Cpp.jn(); }
-    jt4 = jr_send(jt1, Z_jm__getControl_1, Cpp.jr_a1(jt3));
-    if (Cpp.jxp) { return Cpp.jn(); }
-    v_l__masterGainFloatControl = jt4;
+    v_l__masterGainFloatControl = jt3;
     jt1 = jr_send(v_l__masterGainFloatControl, Z_jm__getValue_0, Cpp.jr_a0());
     if (Cpp.jxp) { return Cpp.jn(); }
     jt2 = Cpp.jr_op_div_d(jt1, Cpp.jD(20.0));
@@ -356,14 +354,12 @@ fn i_JcPCClipWavPlayer_m_jm__setVolumeF_1(jthis: Cpp.JV, a1: Cpp.JV) -> Cpp.JV {
     }
     jt1 = Cpp.jr_getf(jthis, Q_f__clip);
     if (Cpp.jxp) { return Cpp.jn(); }
-    jss_JcFloatControl();
+    jss_JcFloatControl__Type();
     if (Cpp.jxp) { return Cpp.jn(); }
-    jt2 = Cpp.jr_sget(K_JcFloatControl, X_JcFloatControl_f_Type);
-    jt3 = Cpp.jr_getf(jt2, Q_f__MASTER__GAIN);
+    jt2 = Cpp.jr_sget(K_JcFloatControl__Type, X_JcFloatControl__Type_f_MASTER__GAIN);
+    jt3 = jr_send(jt1, Z_jm__getControl_1, Cpp.jr_a1(jt2));
     if (Cpp.jxp) { return Cpp.jn(); }
-    jt4 = jr_send(jt1, Z_jm__getControl_1, Cpp.jr_a1(jt3));
-    if (Cpp.jxp) { return Cpp.jn(); }
-    v_l__masterGainFloatControl = jt4;
+    v_l__masterGainFloatControl = jt3;
     jt1 = Cpp.jr_rt_math__log10_1(v_l__volume);
     if (Cpp.jxp) { return Cpp.jn(); }
     jt2 = Cpp.jr_conv(jt1, 100);
@@ -389,18 +385,16 @@ fn i_JcPCClipWavPlayer_m_jm__update_1(jthis: Cpp.JV, a1: Cpp.JV) -> Cpp.JV {
     var v_l__size: Cpp.JV = Cpp.jn();
     var v_l__index: Cpp.JV = Cpp.jn();
     var v_l__listener: Cpp.JV = Cpp.jn();
-    var jt1: Cpp.JV; var jt2: Cpp.JV; var jt3: Cpp.JV; var jt4: Cpp.JV;
+    var jt1: Cpp.JV; var jt2: Cpp.JV; var jt3: Cpp.JV;
     var jb1: bool = false;
     jt1 = jr_send(v_l__event, Z_jm__getType_0, Cpp.jr_a0());
     if (Cpp.jxp) { return Cpp.jn(); }
-    jss_JcLineEvent();
+    jss_JcLineEvent__Type();
     if (Cpp.jxp) { return Cpp.jn(); }
-    jt2 = Cpp.jr_sget(K_JcLineEvent, X_JcLineEvent_f_Type);
-    jt3 = Cpp.jr_getf(jt2, Q_f__STOP);
+    jt2 = Cpp.jr_sget(K_JcLineEvent__Type, X_JcLineEvent__Type_f_STOP);
+    jt3 = jr_send(jt1, Z_jm__equals_1, Cpp.jr_a1(jt2));
     if (Cpp.jxp) { return Cpp.jn(); }
-    jt4 = jr_send(jt1, Z_jm__equals_1, Cpp.jr_a1(jt3));
-    if (Cpp.jxp) { return Cpp.jn(); }
-    if (Cpp.jr_tb(jt4)) {
+    if (Cpp.jr_tb(jt3)) {
         jt1 = Cpp.jr_getf(jthis, Q_f__listenersList);
         if (Cpp.jxp) { return Cpp.jn(); }
         jt2 = jr_send(jt1, Z_jm__size_0, Cpp.jr_a0());

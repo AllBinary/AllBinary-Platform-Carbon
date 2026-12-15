@@ -118,16 +118,14 @@ fn jdisp_JcNullClip(s: i32, jthis: Cpp.JV, a: Cpp.JV) -> Cpp.JV {
     return jr_no_method(jthis, s);
 }
 fn s_JcNullClip_m_jclinit_0() -> Cpp.JV {
-    var jt1: Cpp.JV; var jt2: Cpp.JV; var jt3: Cpp.JV;
+    var jt1: Cpp.JV; var jt2: Cpp.JV;
     if (Cpp.jr_ci_enter(K_JcNullClip)) {
-        jss_JcBooleanControl();
+        jss_JcBooleanControl__Type();
         if (Cpp.jxp) { return Cpp.jn(); }
-        jt1 = Cpp.jr_sget(K_JcBooleanControl, X_JcBooleanControl_f_Type);
-        jt2 = Cpp.jr_getf(jt1, Q_f__MUTE);
+        jt1 = Cpp.jr_sget(K_JcBooleanControl__Type, X_JcBooleanControl__Type_f_MUTE);
+        jt2 = s_JcNullJ2SEControl_m_jnew_1(jt1);
         if (Cpp.jxp) { return Cpp.jn(); }
-        jt3 = s_JcNullJ2SEControl_m_jnew_1(jt2);
-        if (Cpp.jxp) { return Cpp.jn(); }
-        Cpp.jr_sset(K_JcNullClip, X_JcNullClip_f_NULL__CONTROL, jt3);
+        Cpp.jr_sset(K_JcNullClip, X_JcNullClip_f_NULL__CONTROL, jt2);
     }
     return Cpp.jn();
 }
@@ -232,7 +230,8 @@ fn i_JcNullClip_m_jm__getLineInfo_0(jthis: Cpp.JV) -> Cpp.JV {
     jss_JcNullAudioFormat();
     if (Cpp.jxp) { return Cpp.jn(); }
     jt2 = Cpp.jr_sget(K_JcNullAudioFormat, X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT);
-    jt3 = s_JcInfo_m_jnew_2(jt1, jt2);
+    Cpp.jr_set_outer(jthis);
+    jt3 = s_JcDataLine__Info_m_jnew_2(jt1, jt2);
     if (Cpp.jxp) { return Cpp.jn(); }
     return jt3;
 }

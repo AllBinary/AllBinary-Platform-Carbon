@@ -27,16 +27,14 @@ fn jdisp_JcNullAudioFormat(s: i32, jthis: Cpp.JV, a: Cpp.JV) -> Cpp.JV {
     return jr_no_method(jthis, s);
 }
 fn s_JcNullAudioFormat_m_jclinit_0() -> Cpp.JV {
-    var jt1: Cpp.JV; var jt2: Cpp.JV; var jt3: Cpp.JV;
+    var jt1: Cpp.JV; var jt2: Cpp.JV;
     if (Cpp.jr_ci_enter(K_JcNullAudioFormat)) {
-        jss_JcAudioFormat();
+        jss_JcAudioFormat__Encoding();
         if (Cpp.jxp) { return Cpp.jn(); }
-        jt1 = Cpp.jr_sget(K_JcAudioFormat, X_JcAudioFormat_f_Encoding);
-        jt2 = Cpp.jr_getf(jt1, Q_f__PCM__UNSIGNED);
+        jt1 = Cpp.jr_sget(K_JcAudioFormat__Encoding, X_JcAudioFormat__Encoding_f_PCM__UNSIGNED);
+        jt2 = s_JcAudioFormat_m_jnew_7(jt1, Cpp.jD(0.0), Cpp.jI(0), Cpp.jI(0), Cpp.jI(0), Cpp.jD(0.0), Cpp.jB(false));
         if (Cpp.jxp) { return Cpp.jn(); }
-        jt3 = s_JcAudioFormat_m_jnew_7(jt2, Cpp.jD(0.0), Cpp.jI(0), Cpp.jI(0), Cpp.jI(0), Cpp.jD(0.0), Cpp.jB(false));
-        if (Cpp.jxp) { return Cpp.jn(); }
-        Cpp.jr_sset(K_JcNullAudioFormat, X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT, jt3);
+        Cpp.jr_sset(K_JcNullAudioFormat, X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT, jt2);
     }
     return Cpp.jn();
 }

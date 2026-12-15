@@ -12,17 +12,30 @@
 # constant Z_name_N for every instance method the classes declare: //@sel lines; a field constant Q_name for every field:
 # //@fld lines; a class number K_Name for every class; the static index constants: the let lines of the classes) and a
 # declaration of every function, then the runtime, the classes and the root (every class by number: its descriptor,
-# dispatcher, Class.newInstance and static initializer, the defaults of the statics). Carbon runs in WSL Ubuntu-26.04 on
-# the remote host fudd1: the program, jr.h, jr.cpp and check.sh are sent over ssh (a tar on standard input) and check.sh
-# compiles the C++ part once per runtime (carbon clang), compiles the whole program with carbon compile (a syntax error,
-# an unknown function, selector, field, local or class, a type error or a wrong argument count fails), links it and runs
-# every static initializer (jclinit of every class and interface in name order), printing "Carbon static initializers run:
-# N (K left an exception)" and a line for each one that left a Java exception (reset). An error that is no Java exception
-# (Carbon error:), a crash or a timeout fails. This project's sources are written to <output>/src.
+# dispatcher, Class.newInstance and static initializer, the defaults of the statics) and the check key (jroot_key: a
+# random key of this generation). Carbon runs in WSL Ubuntu-26.04 on the remote host fudd1: the program, jr.h, jr.cpp and
+# carbon_wsl_check.sh are sent over ssh (a tar on standard input) into C:/allbinary_remote/carbon/build/<artifactId> (one
+# folder per module) and carbon_wsl_check.sh compiles the C++ part once per runtime (carbon clang), compiles the whole
+# program with carbon compile (a syntax error, an unknown function, selector, field, local or class, a type error or a
+# wrong argument count fails), links it and runs every static initializer (jclinit of every class and interface in name
+# order). The run prints a line for each initializer that left a Java exception (reset) and ends with exactly two lines:
+# "Carbon check key: <key>" and "Carbon static initializers run: N (K left an exception)". Only the run's output comes
+# back on standard output (the diagnostics on standard error). The check passes only when ssh and the run exit 0, the last
+# two non-empty run lines (CR stripped) are exactly the key line and the count line with N = the initializers to run
+# (classes and interfaces) and K = the reset lines, and no "Carbon error:" line is there: an error that is no Java
+# exception, a crash, System.exit, a timeout, a lost connection or an unreachable host fails. A file the generator could
+# not write ("// Carbon generator error:") and a failed program join fail too. This project's sources are written to
+# <output>/src.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
-# compiler: the carbon driver on fudd1 (a WSL path); flags: the timeout in seconds of the compile and of the run
+# compiler: the carbon driver on fudd1 (a WSL path); flags: the timeout in seconds of the compile, the link and the run
 # Environment: CARBON_HOST (marty@10.0.0.226), CARBON_SSH_KEY (C:/Users/User/.ssh/fudd1_ed25519), CARBON_KNOWN_HOSTS
-# (C:/Users/User/.ssh/known_hosts), CARBON_WSL (C:\Program Files\WSL\wsl.exe), CARBON_DISTRIBUTION (Ubuntu-26.04)
+# (C:/Users/User/.ssh/known_hosts), CARBON_WSL (C:\Program Files\WSL\wsl.exe), CARBON_DISTRIBUTION (Ubuntu-26.04),
+# CARBON_REMOTE_ROOT (/mnt/c/allbinary_remote/carbon, the WSL path of fudd1's C:/allbinary_remote/carbon),
+# CARBON_WSL_CHECK (the WSL half, carbon_wsl_check.sh next to the template), CARBON_SSH_TIMEOUT (the whole ssh call,
+# default 3 x flags + 600 s), CARBON_SSH (the ssh program, default ssh)
+# Carbon integration s1 2026-12-15: check newt1 (key, exact last two lines, transport timeouts, remote folder); newt2: the
+# program is the library "jp" in several files (Carbon's token limit per source file: SWT), selectors no class has are
+# note lines and an AbstractMethodError at run (CARBON_CHUNK_LINES: lines per impl file, default 100000).
 
 set -uo pipefail
 
@@ -45,6 +58,20 @@ ssh_key="$(cygpath -u "${CARBON_SSH_KEY:-C:/Users/User/.ssh/fudd1_ed25519}")"
 known_hosts="$(cygpath -u "${CARBON_KNOWN_HOSTS:-C:/Users/User/.ssh/known_hosts}")"
 wsl="${CARBON_WSL:-C:\\Program Files\\WSL\\wsl.exe}"
 distribution="${CARBON_DISTRIBUTION:-Ubuntu-26.04}"
+remote_root="${CARBON_REMOTE_ROOT:-/mnt/c/allbinary_remote/carbon}"
+wsl_check="$(cygpath -u "${CARBON_WSL_CHECK:-G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/planned_language_build/carbon/carbon_wsl_check.sh}")"
+ssh_seconds="${CARBON_SSH_TIMEOUT:-$(( 3 * run_seconds + 600 ))}"
+ssh_program="${CARBON_SSH:-ssh}"
+
+# A failure: the message, then exit 1 (exit 0 when fail_on_error is not true)
+fail() {
+    echo "$1"
+    echo "Carbon build failed: $artifact" >&2
+    if [ "$fail_on_error" = "true" ]; then
+        exit 1
+    fi
+    exit 0
+}
 
 if [ ! -d "$source_dir" ]; then
     echo "No Carbon sources: $source_dir"
@@ -148,13 +175,14 @@ perl -e '
         print "Carbon dependency files not used (same simple name as a used or project file): " . scalar(@skipped) . "\n";
     }
     # The classes
-    my (%text, %kind, %plain);
+    my (%text, %kind, %plain, @generatorErrors);
     for my $entry (@order) {
         my ($fileKind, $file) = @$entry;
-        open(my $in, "<", $file) or next;
+        open(my $in, "<", $file) or die "cannot read $file";
         my ($current, $marked, $plainText) = (undef, 0, "");
         while (my $line = <$in>) {
             $line =~ s/\r?\n$//;
+            push @generatorErrors, "$file: $1" if $line =~ /^\/\/ Carbon generator error: ?(.*)/;
             if ($line =~ /^\/\/\@class (\S+) (\S+)/) {
                 $current = $1;
                 $marked = 1;
@@ -171,6 +199,11 @@ perl -e '
         if (!$marked && $fileKind eq "R") {
             $plain{simple($file)} = $plainText;
         }
+    }
+    if (@generatorErrors) {
+        print "Carbon generator error in $_\n" for @generatorErrors;
+        print "Carbon generator errors: " . scalar(@generatorErrors) . "\n";
+        exit 3;
     }
     sub encode {
         my ($name) = @_;
@@ -189,10 +222,14 @@ perl -e '
     my (@lets, @declarations, $body);
     $body = "";
     my %declared;
+    # The entry Run (jr.carbon) is written into main.carbon (the default library of package Main), not into the library
+    my $skipRun = 0;
     my $add = sub {
         my ($text) = @_;
         my $kept = "";
         for my $line (split /\n/, $text) {
+            if ($line eq "fn Run() {") { $skipRun = 1; next; }
+            if ($skipRun) { $skipRun = 0 if $line eq "}"; next; }
             if ($line =~ /^let /) { push @lets, $line; next; }
             if ($line =~ /^fn (.*) \{$/) { push @declarations, "fn $1;" unless $declared{$1}++; }
             $selectors{$1} = 1 if $line =~ /^\/\/\@sel (\S+)/;
@@ -245,17 +282,69 @@ perl -e '
     $root .= "fn jroot_defaults() {\n";
     $root .= "    jsd_" . encode($_) . "();\n" for @names;
     $root .= "}\n";
+    # Selectors and fields the code uses that no class of the program has (a dependency module that is a variant
+    # without the method, as TempBase TsUtil for the PolyglotOnly one): a note line each; they get numbers above the
+    # declared ones, and a call of such a selector is a Java AbstractMethodError at run (jr_owner: jroot_sel_limit is the
+    # highest declared selector), as for Berry/Wave/Factor. A selector some class has but the receiver lacks stays a crash.
+    my (%usedSelectors, %usedFields);
+    while ($body =~ /\b(Z_[A-Za-z0-9_]+)/g) { $usedSelectors{$1} = 1; }
+    while ($body =~ /\b(Q_[A-Za-z0-9_]+)/g) { $usedFields{$1} = 1; }
+    my @missingSelectors = grep { !$selectors{$_} } sort keys %usedSelectors;
+    my @missingFields = grep { !$fields{$_} } sort keys %usedFields;
+    print "Carbon selector no class has: $_ (AbstractMethodError at run)\n" for @missingSelectors;
+    print "Carbon field no class has: $_\n" for @missingFields;
+    my $selectorLimit = scalar(keys %selectors);
+    $root .= "fn jroot_sel_limit() -> i32 {\n    return $selectorLimit;\n}\n";
+    # The check key of this generation (jr.carbon prints it right before the count line) and the initializers to run
+    open(my $random, "<:raw", "/dev/urandom") or die "cannot read /dev/urandom";
+    my $bytes = "";
+    read($random, $bytes, 16) == 16 or die "cannot read 16 random bytes";
+    close($random);
+    my $key = unpack("H*", $bytes);
+    $root .= "fn jroot_key() {\n    Cpp.jr_key_line(\"$key\");\n}\n";
+    my $toRun = scalar(grep { $kind{$_} eq "class" || $kind{$_} eq "interface" } @names);
+    open(my $keyFile, ">", "$program/program.key") or die "cannot write $program/program.key";
+    print $keyFile "$key\n";
+    close($keyFile);
+    open(my $toRunFile, ">", "$program/program.torun") or die "cannot write $program/program.torun";
+    print $toRunFile "$toRun\n";
+    close($toRunFile);
     for my $line (split /\n/, $root) {
         push @declarations, "fn $1;" if $line =~ /^fn (.*) \{$/;
     }
-    open(my $out, ">", $program) or die "cannot write $program";
-    print $out "// The check program of $source (written by build-cygwin.sh)\nimport Cpp library \"jr.h\";\n\n";
-    print $out "// The instance method selectors\n";
+    # The program is the library "jp" (Carbon has a token limit per source file): the API file jprogram.carbon (the
+    # constants and a declaration of every function), the impl files jp_<N>.impl.carbon (the functions, at most
+    # CARBON_CHUNK_LINES lines each, cut before a "fn " line) and main.carbon (Run, the default library of package Main)
+    my $chunkLines = $ENV{CARBON_CHUNK_LINES} || 100000;
+    my $implHead = "impl library \"jp\";\nimport Cpp library \"jr.h\";\n\n";
+    my ($chunk, $chunkCount, $lines, $part) = ("", 0, 0, 0);
+    my $flush = sub {
+        return if $chunk eq "";
+        $part++;
+        open(my $implOut, ">", sprintf("%s/jp_%03d.impl.carbon", $program, $part)) or die "cannot write impl file $part";
+        print $implOut "// Part $part of the check program of $source (written by build-cygwin.sh)\n$implHead$chunk";
+        close($implOut) or die "cannot write impl file $part";
+        ($chunk, $lines) = ("", 0);
+    };
+    for my $line (split /\n/, $body . $root) {
+        $flush->() if $lines >= $chunkLines && $line =~ /^fn /;
+        $chunk .= "$line\n";
+        $lines++;
+    }
+    $flush->();
+    open(my $mainOut, ">", "$program/main.carbon") or die "cannot write main.carbon";
+    print $mainOut "// The entry of the check program of $source (written by build-cygwin.sh)\nimport library \"jp\";\n\nfn Run() {\n    jr_run_all();\n}\n";
+    close($mainOut) or die "cannot write main.carbon";
+    open(my $out, ">", "$program/jprogram.carbon") or die "cannot write jprogram.carbon";
+    print $out "// The API of the check program of $source (written by build-cygwin.sh)\nlibrary \"jp\";\nimport Cpp library \"jr.h\";\n\n";
+    print $out "// The instance method selectors (then the ones no class has: above jroot_sel_limit)\n";
     my $n = 0;
     printf $out "let %s: i32 = %d;\n", $_, ++$n for sort keys %selectors;
-    print $out "// The fields\n";
+    printf $out "let %s: i32 = %d;\n", $_, ++$n for @missingSelectors;
+    print $out "// The fields (then the ones no class has)\n";
     $n = 0;
     printf $out "let %s: i32 = %d;\n", $_, ++$n for sort keys %fields;
+    printf $out "let %s: i32 = %d;\n", $_, ++$n for @missingFields;
     print $out "// The class numbers\n";
     $k = 0;
     printf $out "let K_%s: i32 = %d;\n", encode($_), $k++ for @names;
@@ -263,84 +352,78 @@ perl -e '
     print $out "$_\n" for @lets;
     print $out "// The declarations of the functions\n";
     print $out "$_\n" for @declarations;
-    print $out $body;
-    print $out $root;
-    close($out);
+    close($out) or die "cannot write jprogram.carbon";
     print "Carbon classes: " . scalar(@names) . "\n";
-' "$source_dir" "$dependency_dir" "$runtime_dir" "$object_dir" "$system_dir/program.carbon"
-cp "$runtime_dir/jr.h" "$runtime_dir/jr.cpp" "$system_dir/"
+    print "Carbon program files: API + $part impl + main\n";
+    print "Carbon static initializers to run: $toRun\n";
+' "$source_dir" "$dependency_dir" "$runtime_dir" "$object_dir" "$system_dir"
+status=$?
+if [ "$status" != "0" ]; then
+    fail "Carbon program join failed: exit $status"
+fi
+cp "$runtime_dir/jr.h" "$runtime_dir/jr.cpp" "$system_dir/" || fail "Carbon runtime files missing in $runtime_dir"
+cp "$wsl_check" "$system_dir/carbon_wsl_check.sh" || fail "Carbon WSL half missing: $wsl_check"
+key="$(tr -d '\r\n' < "$system_dir/program.key")"
+to_run="$(tr -d '\r\n' < "$system_dir/program.torun")"
+if [ ${#key} != 32 ] || [ -z "$to_run" ]; then
+    fail "Carbon check key or initializer count missing"
+fi
 
-# check.sh runs in WSL on fudd1 in ~/allbinary_wsl/carbon/build/<artifactId>: the C++ part once per runtime (by its md5),
-# the compile, the link and the run, each under the timeout; the exit status is the run's (1 for a failed compile or link)
-cat > "$system_dir/check.sh" <<'EOF'
-#!/bin/bash
-set -u
-carbon="$1"
-seconds="$2"
-cd "$(dirname "$0")" || exit 1
-runtime=~/allbinary_wsl/carbon/rt/$(cat jr.h jr.cpp | md5sum | cut -c1-16)
-mkdir -p "$runtime"
-(
-    flock 9
-    if [ ! -f "$runtime/jr.o" ]; then
-        "$carbon" clang -- -std=c++20 -O2 -c jr.cpp -o "$runtime/jr.o.tmp" > "$runtime/clang.log" 2>&1 && mv "$runtime/jr.o.tmp" "$runtime/jr.o"
-    fi
-) 9> "$runtime/lock"
-if [ ! -f "$runtime/jr.o" ]; then
-    head -80 "$runtime/clang.log"
-    echo "Carbon runtime compile failed"
-    exit 1
-fi
-/usr/bin/time -o compile.time -f "%e s, %M KB" timeout "$seconds" "$carbon" compile --optimize=none --no-debug-info --output=program.o program.carbon -- -I. > compile.log 2>&1
-status=$?
-echo "Carbon compile: exit $status ($(tail -1 compile.time))"
-if [ "$status" != "0" ] || [ ! -f program.o ]; then
-    # The error diagnostics (a block from its "╭─┤ file:line" line to its "╰────" line) and any other line; no warnings
-    awk '/╭─┤/ { block = $0 "\n"; inside = 1; next } inside { block = block $0 "\n"; if ($0 ~ /╰─/) { if (block ~ /error: /) printf "%s", block; inside = 0 } next } NF { print }' compile.log | head -240
-    echo "Carbon errors: $(grep -c -E '(^|[^a-z])error: ' compile.log)"
-    exit 1
-fi
-timeout "$seconds" "$carbon" link --output=jcheck program.o "$runtime/jr.o" > link.log 2>&1
-status=$?
-if [ "$status" != "0" ] || [ ! -f jcheck ]; then
-    head -80 link.log
-    echo "Carbon link failed: exit $status"
-    exit 1
-fi
-rm -f program.o
-/usr/bin/time -o run.time -f "%e s, %M KB" timeout "$seconds" ./jcheck > run.log 2>&1 < /dev/null
-status=$?
-rm -f jcheck
-lines=$(grep -c -v -E '^\s*$' run.log)
-if [ "$lines" -le 400 ]; then
-    grep -v -E '^\s*$' run.log
-else
-    grep -v -E '^\s*$' run.log | head -399
-    echo "Carbon output lines: $lines (the last count or error lines follow)"
-    grep -E '^Carbon (static initializers run: |error: |System.exit called)' run.log | tail -3
-fi
-echo "Carbon run: exit $status ($(tail -1 run.time))"
-exit $status
-EOF
-
-# Send the program to fudd1 and run check.sh there in WSL (the output and exit status come back over ssh)
-work="~/allbinary_wsl/carbon/build/$artifact"
+# Send the program to fudd1 and run carbon_wsl_check.sh there in WSL, in the module's own folder under C:/allbinary_remote:
+# the run's output comes back on standard output (object_dir/run.out), the diagnostics on standard error
+# (object_dir/carbon.log), the exit status is the run's. The whole call is under a timeout (a hung remote job or
+# connection fails), ssh keeps the connection checked (a lost connection fails within a minute; ssh exits 255) and an
+# unreachable host fails after 30 s. A remote job whose ssh was stopped ends by its own timeouts.
+work="$remote_root/build/$artifact"
 start=$(date +%s)
-output="$(cd "$system_dir" && tar czf - program.carbon jr.h jr.cpp check.sh | ssh -i "$ssh_key" -o IdentitiesOnly=yes -o HostKeyAlias=fudd1 \
-    -o UserKnownHostsFile="$known_hosts" -o LogLevel=ERROR -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=60 "$host" \
-    "\"$wsl\" -d $distribution -- bash -c \"rm -rf $work && mkdir -p $work && cd $work && tar xzmf - --warning=no-timestamp && bash check.sh $compiler $run_seconds\"" 2>&1)"
-status=$?
-echo "$output" > "$object_dir/carbon.log"
-echo "$output" | head -700
+(cd "$system_dir" && tar czf - main.carbon jprogram.carbon jp_*.impl.carbon jr.h jr.cpp carbon_wsl_check.sh) | timeout -k 20 "$ssh_seconds" "$ssh_program" \
+    -i "$ssh_key" -o IdentitiesOnly=yes -o HostKeyAlias=fudd1 -o UserKnownHostsFile="$known_hosts" -o LogLevel=ERROR \
+    -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 "$host" \
+    "\"$wsl\" -d $distribution -- bash -c \"rm -rf $work && mkdir -p $work && cd $work && tar xzmf - --warning=no-timestamp && bash carbon_wsl_check.sh $compiler $run_seconds $remote_root\"" \
+    > "$object_dir/run.out" 2> "$object_dir/carbon.log"
+status=${PIPESTATUS[1]}
+head -300 "$object_dir/carbon.log"
 echo "Carbon check on fudd1: exit $status ($(( $(date +%s) - start )) s)"
-if [ "$status" = "0" ] && echo "$output" | grep -q '^Carbon static initializers run: ' && ! echo "$output" | grep -q '^Carbon error: ' \
-    && echo "$output" | grep -q '^Carbon run: exit 0 '; then
-    echo "Carbon checked: $artifact"
-    exit 0
+
+# The run's lines (CR stripped, empty lines left out); the reset lines; the last two lines
+lines=()
+while IFS= read -r line || [ -n "$line" ]; do
+    line="${line//$'\r'/}"
+    if [ -n "${line//[[:space:]]/}" ]; then
+        lines+=("$line")
+    fi
+done < "$object_dir/run.out"
+count=${#lines[@]}
+resets=0
+errors=0
+for line in "${lines[@]}"; do
+    case "$line" in
+        "Carbon static initializer "*" left exception "*) resets=$((resets + 1)) ;;
+        "Carbon error: "*) errors=$((errors + 1)) ;;
+    esac
+done
+if [ "$count" -le 400 ]; then
+    printf '%s\n' "${lines[@]}"
+else
+    printf '%s\n' "${lines[@]:0:300}"
+    echo "Carbon output lines: $count (the last 20 follow)"
+    printf '%s\n' "${lines[@]:$((count - 20))}"
 fi
-echo "Carbon check exit $status"
-echo "Carbon build failed: $artifact" >&2
-if [ "$fail_on_error" = "true" ]; then
-    exit 1
+key_line="Carbon check key: $key"
+count_line="Carbon static initializers run: $to_run ($resets left an exception)"
+echo "Carbon check expects: $count_line"
+if [ "$status" != "0" ]; then
+    fail "Carbon check exit $status"
 fi
+if [ "$errors" != "0" ] || grep -q '^Carbon error: ' "$object_dir/carbon.log"; then
+    fail "Carbon check: a Carbon error line"
+fi
+if ! grep -q '^Carbon run: exit 0 ' "$object_dir/carbon.log"; then
+    fail "Carbon check: no Carbon run: exit 0 line"
+fi
+if [ "$count" -lt 2 ] || [ "${lines[$((count - 2))]}" != "$key_line" ] || [ "${lines[$((count - 1))]}" != "$count_line" ]; then
+    fail "Carbon check: the last two run lines are not the key line and \"$count_line\""
+fi
+echo "Carbon run checked: $artifact"
+echo "Carbon checked: $artifact"
 exit 0
